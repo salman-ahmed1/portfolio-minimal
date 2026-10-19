@@ -3,6 +3,7 @@ import Footer from "@/components/Footer.astro";
 import Nav from "@/components/Nav.astro";
 import Layout from "@/layouts/Layout.astro";
 import { Image } from "astro:assets";
+import biteClubImage from "../../public/assets/bite-club-site.webp";
 import cashJournalImage from "../../public/assets/cash-journal.webp";
 import dogServiceImage from "../../public/assets/dog-service-landing-page.webp";
 import simonGameImage from "../../public/assets/simon-game-site.webp";
@@ -49,6 +50,25 @@ const services = [
 
 const projects = [
   {
+    title: "Bite Club Restaurant Concept",
+    label: "Responsive restaurant website concept",
+    description:
+      "A fast food website concept that presents the menu, guides visitors through a demo ordering experience, and includes an attributed TikTok creator profile.",
+    role: "Website design and frontend development",
+    stack: ["Astro", "Vue", "Tailwind CSS"],
+    highlights: [
+      "Build a simple & responsive restaurant landing page with Astro",
+      "Manage menu filters, basket, and allergen details in Vue",
+      "Embed a TikTok creator profile with clear attribution",
+      "Present the experience as a restaurant concept",
+    ],
+    image: biteClubImage,
+    imageWidth: 1280,
+    imageHeight: 800,
+    alt: "Bite Club restaurant concept homepage with a burger hero and menu navigation",
+    href: "https://burgir-birmingham.netlify.app/",
+  },
+  {
     title: "Expense Tracker Web App",
     label: "Responsive web application",
     description:
@@ -67,25 +87,7 @@ const projects = [
     alt: "Responsive Cash Journal expense tracker web application",
     href: "https://personal-journal01.netlify.app/",
   },
-  {
-    title: "Simon Memory Game",
-    label: "Interactive JavaScript project",
-    description:
-      "A browser-based memory game that generates color patterns, checks player input, and responds with sound, animation, and game-state feedback.",
-    role: "Frontend development and interaction logic",
-    stack: ["JavaScript", "jQuery", "HTML", "CSS"],
-    highlights: [
-      "Generate and extend randomized play patterns",
-      "Handle keyboard and player input",
-      "Coordinate sound and visual feedback",
-      "Manage level progression and game-over states",
-    ],
-    image: simonGameImage,
-    imageWidth: 1102,
-    imageHeight: 859,
-    alt: "Simon memory game interface developed with JavaScript and jQuery",
-    href: "https://salman-ahmed1.github.io/Simon-game/",
-  },
+  
   {
     title: "Dog Service Landing Page",
     label: "Responsive Bootstrap landing page",
@@ -105,6 +107,24 @@ const projects = [
     alt: "Responsive dog service landing page built with Bootstrap",
     href:
       "https://salman-ahmed1.github.io/My-Projects/Bootstrap-1/Dog%20Project/index.html",
+  },{
+    title: "Simon Memory Game",
+    label: "Interactive JavaScript project",
+    description:
+      "A browser-based memory game that generates color patterns, checks player input, and responds with sound, animation, and game-state feedback.",
+    role: "Frontend development and interaction logic",
+    stack: ["JavaScript", "jQuery", "HTML", "CSS"],
+    highlights: [
+      "Generate and extend randomized play patterns",
+      "Handle keyboard and player input",
+      "Coordinate sound and visual feedback",
+      "Manage level progression and game-over states",
+    ],
+    image: simonGameImage,
+    imageWidth: 1102,
+    imageHeight: 859,
+    alt: "Simon memory game interface developed with JavaScript and jQuery",
+    href: "https://salman-ahmed1.github.io/Simon-game/",
   },
 ];
 
@@ -326,8 +346,8 @@ const structuredData = {
                 <span class="ml-2 truncate text-xs text-white/60">Responsive service landing page</span>
               </div>
               <Image
-                src={dogServiceImage}
-                alt="Responsive dog service landing page displayed in a browser frame"
+                src={biteClubImage}
+              alt="Bite Club restaurant concept homepage with a burger hero and menu navigation"
                 width="1905"
                 height="920"
                 loading="eager"
@@ -339,8 +359,8 @@ const structuredData = {
             <div class="mt-3 grid grid-cols-2 gap-3">
               <div class="theme-subtle-surface theme-border overflow-hidden rounded-2xl border p-2">
                 <Image
-                  src={simonGameImage}
-                  alt="Simon memory game interface preview"
+                   src={dogServiceImage}
+                alt="Responsive dog service landing page displayed in a browser frame"
                   width="1102"
                   height="859"
                   class="aspect-[4/3] h-auto w-full rounded-xl object-cover object-top"
