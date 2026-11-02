@@ -6,6 +6,7 @@ import { Image } from "astro:assets";
 import biteClubImage from "../../public/assets/bite-club-site.webp";
 import cashJournalImage from "../../public/assets/cash-journal.webp";
 import dogServiceImage from "../../public/assets/dog-service-landing-page.webp";
+import secretsImage from "../../public/assets/secrets-auth-project.webp";
 import simonGameImage from "../../public/assets/simon-game-site.webp";
 
 const title = "Web Development | Salman Ahmed";
@@ -107,7 +108,27 @@ const projects = [
     alt: "Responsive dog service landing page built with Bootstrap",
     href:
       "https://salman-ahmed1.github.io/My-Projects/Bootstrap-1/Dog%20Project/index.html",
-  },{
+  },
+  {
+    title: "Secrets Authentication App",
+    label: "Full-stack authentication project",
+    description:
+      "A full-stack authentication app with password accounts, salted and hashed passwords, Google OAuth, and persistent user sessions.",
+    role: "Full-stack development and authentication",
+    stack: ["Node.js", "Express", "PostgreSQL", "Passport.js", "EJS", "bcrypt"],
+    highlights: [
+      "Salt and hash account passwords with bcrypt",
+      "Support Google OAuth login with Passport.js",
+      "Protect routes behind session-based authentication",
+      "Store user records in PostgreSQL",
+    ],
+    image: secretsImage,
+    imageWidth: 1280,
+    imageHeight: 800,
+    alt: "Secrets authentication app preview with a secure login form and members dashboard",
+    href: "",
+  },
+  {
     title: "Simon Memory Game",
     label: "Interactive JavaScript project",
     description:
@@ -177,11 +198,15 @@ const process = [
 const technologies = [
   {
     title: "Frontend",
-    items: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "Bootstrap", "jQuery"],
+    items: ["HTML", "CSS", "JavaScript", "EJS", "Tailwind CSS", "Bootstrap", "jQuery"],
   },
   {
     title: "Backend & Data",
-    items: ["Node.js", "npm", "REST APIs", "PostgreSQL", "Postman"],
+    items: ["Node.js", "Express", "npm", "REST APIs", "PostgreSQL", "Postman"],
+  },
+  {
+    title: "Authentication & Security",
+    items: ["Passport.js", "bcrypt", "Google OAuth", "Session Authentication"],
   },
   {
     title: "Design & Workflow",
@@ -449,25 +474,43 @@ const structuredData = {
                 data-reveal="scale"
               >
                 <div class="grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-10">
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class:list={[
-                      "media-card group block overflow-hidden rounded-2xl border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                      index % 2 === 1 && "lg:order-2",
-                    ]}
-                    aria-label={`Open the live ${project.title} project`}
-                  >
-                    <Image
-                      src={project.image}
-                      alt={project.alt}
-                      width={project.imageWidth}
-                      height={project.imageHeight}
-                      loading="lazy"
-                      class="aspect-[16/10] h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
-                    />
-                  </a>
+                  {project.href ? (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class:list={[
+                        "media-card group block overflow-hidden rounded-2xl border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                        index % 2 === 1 && "lg:order-2",
+                      ]}
+                      aria-label={`Open the live ${project.title} project`}
+                    >
+                      <Image
+                        src={project.image}
+                        alt={project.alt}
+                        width={project.imageWidth}
+                        height={project.imageHeight}
+                        loading="lazy"
+                        class="aspect-[16/10] h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
+                      />
+                    </a>
+                  ) : (
+                    <div
+                      class:list={[
+                        "media-card block overflow-hidden rounded-2xl border",
+                        index % 2 === 1 && "lg:order-2",
+                      ]}
+                    >
+                      <Image
+                        src={project.image}
+                        alt={project.alt}
+                        width={project.imageWidth}
+                        height={project.imageHeight}
+                        loading="lazy"
+                        class="aspect-[16/10] h-auto w-full object-cover object-top"
+                      />
+                    </div>
+                  )}
 
                   <div class:list={["px-2 pb-4 sm:px-3 lg:py-5", index % 2 === 1 && "lg:order-1"]}>
                     <p class="dark-kicker text-xs font-semibold uppercase tracking-[0.24em]">
@@ -500,7 +543,7 @@ const structuredData = {
                       ))}
                     </ul>
 
-                    <a
+                    {project.href && <a
                       href={project.href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -508,7 +551,7 @@ const structuredData = {
                     >
                       View Live Project
                       <span aria-hidden="true">↗</span>
-                    </a>
+                    </a>}
                   </div>
                 </div>
               </article>
