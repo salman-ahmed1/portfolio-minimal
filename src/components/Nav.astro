@@ -32,7 +32,7 @@ const hireHref = isWebDevelopmentPage
 
 <header class="absolute inset-x-0 top-0 z-30 w-full px-4 pt-4 sm:px-6 lg:px-8 lg:pt-6">
   <div
-    class="theme-nav-muted bg-white/50 dark:bg-slate-500/60 site-nav-shadow fixed left-1/2 flex w-[calc(100%_-_2rem)] max-w-7xl -translate-x-1/2 items-center justify-between gap-2 rounded-full border px-3 py-2.5 backdrop-blur-xl sm:w-[calc(100%_-_3rem)] sm:gap-4 sm:px-4 sm:py-3 lg:w-[calc(100%_-_4rem)] 2xl:max-w-screen-2xl 2xl:px-6"
+    class="nav-pointer-glow bg-white/50 dark:bg-slate-500/60 site-nav-shadow fixed left-1/2 flex w-[calc(100%_-_2rem)] max-w-7xl -translate-x-1/2 items-center justify-between gap-2 rounded-full border px-3 py-2.5 backdrop-blur-xl sm:w-[calc(100%_-_3rem)] sm:gap-4 sm:px-4 sm:py-3 lg:w-[calc(100%_-_4rem)] 2xl:max-w-screen-2xl 2xl:px-6"
   >
     <a href={homeHref} class="flex items-center gap-3" aria-label="Salman Ahmed home">
       <Image
@@ -54,7 +54,7 @@ const hireHref = isWebDevelopmentPage
 
     <nav
       aria-label="Primary navigation"
-      class="theme-nav-muted hidden items-center gap-5 text-xs font-medium uppercase tracking-[0.14em] xl:flex xl:gap-7 xl:text-sm xl:tracking-[0.16em]"
+      class="hidden items-center gap-5 text-xs font-medium uppercase tracking-[0.14em] xl:flex xl:gap-7 xl:text-sm xl:tracking-[0.16em]"
     >
       {
         navItems.map((item) => (
@@ -63,7 +63,7 @@ const hireHref = isWebDevelopmentPage
             data-header-nav-link
             aria-current={item.active ? "page" : undefined}
             class:list={[
-              "relative pb-2 transition-colors duration-200",
+              "theme-nav-muted relative pb-2 transition-colors duration-200",
               item.active && "theme-strong",
             ]}
           >
@@ -176,6 +176,22 @@ const hireHref = isWebDevelopmentPage
   };
 
   syncThemeToggles();
+
+  const navPointerGlow = document.querySelector(".nav-pointer-glow");
+  if (navPointerGlow instanceof HTMLElement) {
+    navPointerGlow.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+
+      const bounds = navPointerGlow.getBoundingClientRect();
+      navPointerGlow.style.setProperty("--nav-pointer-x", `${event.clientX - bounds.left}px`);
+      navPointerGlow.style.setProperty("--nav-pointer-y", `${event.clientY - bounds.top}px`);
+      navPointerGlow.classList.add("nav-pointer-active");
+    });
+
+    navPointerGlow.addEventListener("pointerleave", () => {
+      navPointerGlow.classList.remove("nav-pointer-active");
+    });
+  }
 
   themeToggles.forEach((toggle) => {
     toggle.addEventListener("click", () => {

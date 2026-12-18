@@ -197,6 +197,22 @@
     color: hsl(var(--hero-text-strong));
   }
 
+  .nav-pointer-glow {
+    background-image: radial-gradient(
+      14rem circle at var(--nav-pointer-x, 50%) var(--nav-pointer-y, 50%),
+      hsl(var(--primary) / 0),
+      transparent 78%
+    );
+  }
+
+  .nav-pointer-glow.nav-pointer-active {
+    background-image: radial-gradient(
+      14rem circle at var(--nav-pointer-x, 50%) var(--nav-pointer-y, 50%),
+      hsl(var(--primary) / 0.12),
+      transparent 78%
+    );
+  }
+
   .theme-primary-cta {
     color: hsl(220 40% 9%);
     background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-end)));

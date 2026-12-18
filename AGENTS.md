@@ -21,6 +21,10 @@ There is no separate unit-test framework or coverage target currently configured
 
 Follow the existing `.astro` style: two-space indentation, semicolons in frontmatter scripts, double-quoted imports and attributes where practical, and clear markup grouping. Name components in PascalCase (for example, `Testimonials.astro`); use lowercase, route-oriented page filenames. Keep Tailwind utility classes close to their markup and reuse semantic color tokens from `tailwind.config.mjs` and `global.css` instead of introducing arbitrary duplicate colors.
 
+## Task Workflow
+
+Before taking action on a task, briefly confirm what you understand the request to mean and outline the concrete steps you will follow. Then proceed with inspection, implementation, and validation without waiting for confirmation unless the task is ambiguous or requires an approval.
+
 ## Commit & Pull Request Guidelines
 
 Recent history uses short, imperative, lowercase summaries such as `added form` and `updated images added map`. Use a concise single-line subject describing the user-visible change; avoid unrelated formatting churn in the same commit.
