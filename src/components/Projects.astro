@@ -3,8 +3,7 @@ const featuredProject = {
   title: "Beverage Drink Visualization & Animation",
   description:
     "product-focused visuals making beverages feel premium and creating thrist.",
-  embed:
-    "https://www.youtube-nocookie.com/embed/dwy1i7O-N6o?controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0",
+  videoId: "dwy1i7O-N6o",
   label: "Project / Visualization",
 };
 
@@ -13,40 +12,35 @@ const supportingProjects = [
     title: "Product Visualization",
     description:
       "Detailed product renders and motion designed for sales pages, ads, and presentations that need immediate trust.",
-    embed:
-      "https://www.youtube-nocookie.com/embed/S47IffiTPPg?controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0",
+    videoId: "S47IffiTPPg",
     label: "Project / Design",
   },
     {
     title: "Short-Form Social Media Product Promotion",
     description:
       "A short vertical Game promotion designed for quick attention and call to action.",
-    embed:
-      "https://www.youtube-nocookie.com/embed/mERhTHQ8d9Q?controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0",
+    videoId: "mERhTHQ8d9Q",
     label: "Shorts / Social/ Game promotion",
   },
   {
     title: "Digital Promotional Assets creation, 3D Product & Animation",
     description:
       "Optimized looping 3D Animation for websites and digital promotion.",
-    embed:
-      "https://www.youtube-nocookie.com/embed/9-GGL-Mbdc0?controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0",
+    videoId: "9-GGL-Mbdc0",
     label: "Digital Assets",
   },
   {
     title: "3D Motion animation & Product Showcase",
     description:
       "Digital Promotioinal media for the business website's",
-    embed:
-      "https://www.youtube-nocookie.com/embed/3B9vWpwR2Xo?controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0",
+    videoId: "3B9vWpwR2Xo",
     label: "Product Motion/ Web asset",
   },
   {
     title: "VFX Commercial promotion",
     description:
       "Realistic motion tracked vfx & Cinematic framing intended to make audiences stop and feel.",
-    embed:
-      "https://www.youtube-nocookie.com/embed/mhRPpzKFioc?controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0",
+    videoId: "mhRPpzKFioc",
     label: "VFX/CGI Visuals",
   },
 
@@ -54,8 +48,7 @@ const supportingProjects = [
     title: "Environment Rendering",
     description:
       "Cinematic real-time environments with Realistic lighting, depth, and composition for immersive storytelling.",
-    embed:
-      "https://www.youtube-nocookie.com/embed/HksQeYXrymc?controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0",
+    videoId: "HksQeYXrymc",
     label: "VFX / Unreal Engine",
   },
 ];
@@ -172,19 +165,12 @@ const categoryCopyJson = JSON.stringify(categoryCopy);
           class="media-card overflow-hidden rounded-3xl border sm:relative"
           data-reveal="scale"
         >
-          <div class="relative aspect-video overflow-hidden bg-black lg:min-h-[34rem]">
-            <iframe
-              loading="lazy"
-              class="mx-auto block h-full w-full"
-              src={featuredProject.embed}
-              title={featuredProject.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
+          <a href={`https://www.youtube.com/watch?v=${featuredProject.videoId}`} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${featuredProject.title} on YouTube (opens in a new tab)`} class="group relative block aspect-video overflow-hidden bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <img src={`https://i.ytimg.com/vi/${featuredProject.videoId}/mqdefault.jpg`} alt="" class="absolute inset-0 h-full w-full object-contain" />
             <div class="pointer-events-none absolute inset-x-0 bottom-0 hidden h-48 bg-gradient-to-t from-black/95 via-black/45 to-transparent sm:block"></div>
-          </div>
-          <div class="border-t border-white/10 bg-black p-4 sm:absolute sm:bottom-6 sm:left-6 sm:right-6 sm:z-10 sm:border-none sm:bg-transparent sm:p-0">
+            <span aria-hidden="true" class="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/75 text-2xl text-white transition-colors group-hover:bg-primary">&#9654;</span>
+          </a>
+          <div class="border-t border-white/10 bg-black p-4 sm:pointer-events-none sm:absolute sm:bottom-6 sm:left-6 sm:right-6 sm:z-10 sm:border-none sm:bg-transparent sm:p-0">
             <p class="text-xs font-semibold uppercase tracking-[0.22em] text-violet-200">
               {featuredProject.label}
             </p>
@@ -211,19 +197,12 @@ const categoryCopyJson = JSON.stringify(categoryCopy);
                 data-reveal="scale"
                 style={`--reveal-delay:${index * 120}ms;`}
               >
-                <div class="relative aspect-square min-h-64 overflow-hidden bg-black sm:min-h-80">
-                  <iframe
-                    loading="lazy"
-                    class="mx-auto block h-full w-full"
-                    src={project.embed}
-                    title={project.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                  ></iframe>
+                <a href={`https://www.youtube.com/watch?v=${project.videoId}`} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${project.title} on YouTube (opens in a new tab)`} class="group relative block aspect-video overflow-hidden bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <img src={`https://i.ytimg.com/vi/${project.videoId}/mqdefault.jpg`} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-contain" />
                   <div class="pointer-events-none absolute inset-x-0 bottom-0 hidden h-56 bg-gradient-to-t from-black/95 via-black/45 to-transparent sm:block"></div>
-                </div>
-                <div class="border-t border-white/10 bg-black p-4 sm:absolute sm:bottom-4 sm:left-4 sm:right-4 sm:z-10 sm:border-none sm:bg-transparent sm:p-0">
+                  <span aria-hidden="true" class="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/75 text-xl text-white transition-colors group-hover:bg-primary">&#9654;</span>
+                </a>
+                <div class="border-t border-white/10 bg-black p-4 sm:pointer-events-none sm:absolute sm:bottom-4 sm:left-4 sm:right-4 sm:z-10 sm:border-none sm:bg-transparent sm:p-0">
                   <p class="text-xs font-semibold uppercase tracking-[0.22em] text-violet-200">
                     {project.label}
                   </p>
